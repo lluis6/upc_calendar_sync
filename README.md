@@ -1,7 +1,6 @@
 # 📅 UPC Visor Horaris → Google Calendar Sync
 
 [![Google Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-4285F4?style=flat&logo=google&logoColor=white)](https://developers.google.com/apps-script)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/es/docs/Web/JavaScript)
 [![UPC](https://img.shields.io/badge/UPC-Universitat%20Politècnica%20de%20Catalunya-0072C6.svg)](https://www.upc.edu)
 
 Sincronizador automático e inteligente entre el **Visor d'Horaris de la UPC** (NestJS / Keycloak SSO) y **Google Calendar**.
@@ -190,12 +189,5 @@ Esto protege tanto los exámenes oficiales descargados automáticamente como cua
 | Horas incorrectas | Comprueba que la zona horaria del proyecto (`appsscript.json`) sea `Europe/Madrid`. |
 | Una clase borrada vuelve a aparecer | Asegúrate de haber usado `[BORRAR]` o `#BORRAR` (no `[NO]`, que solo la marca como anulada). Ejecuta `verClasesBorradas()` para confirmar que está en la lista negra. |
 
----
 
-## 📄 Licencia
-
-MIT. Consulta [`LICENSE`](./LICENSE).
-
----
-
-*Aviso: Proyecto de código abierto desarrollado por estudiantes. Sin afiliación oficial con la Universitat Politècnica de Catalunya (UPC).*
+*Aviso: Sin afiliación oficial con la Universitat Politècnica de Catalunya (UPC).*
