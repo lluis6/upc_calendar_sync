@@ -485,6 +485,8 @@ function syncEventsToCalendar(events, calendarId, range) {
     const diffs = diffEvent_(best, nuevo);
     if (!diffs.length) {
       if (!best.getTag("upc_key")) best.setTag("upc_key", nuevo.key);
+      // Recordar el título automático para detectar renombrados posteriores
+      if (best.getTitle().replace(/^C /, "") === nuevo.title) best.setTag("upc_title", nuevo.title);
       unchanged++;
       return;
     }
@@ -522,6 +524,7 @@ function syncEventsToCalendar(events, calendarId, range) {
       });
     g.setTag(TAG, "true");
     g.setTag("upc_key", nuevo.key);
+    g.setTag("upc_title", nuevo.title);
     created++;
     Logger.log("  + nuevo: " + nuevo.title + " · " + nuevo.date);
   });
@@ -530,7 +533,7 @@ function syncEventsToCalendar(events, calendarId, range) {
   preexistentesValidos.forEach(function(ev) {
     if (!emparejados[ev.getId()]) {
       const title = ev.getTitle();
-      if (isProtectedEvent_(title)) {
+      if (isProtectedEvent_(title) || isRenamed_(ev)) {
         Logger.log("  * Conservado (protegido): " + title + " · " + fmtDate(ev.getStartTime()));
         return;
       }
@@ -543,6 +546,13 @@ function syncEventsToCalendar(events, calendarId, range) {
   Logger.log(range.startStr + " → " + range.endStr + ": " + created + " nuevos, "
     + updated + " con cambios (C), " + moved + " reubicados (C), "
     + unchanged + " intactos, " + removed + " eliminados.");
+}
+
+/** true si el usuario ha cambiado el título que puso el script */
+function isRenamed_(ev) {
+  const actual = String(ev.getTitle() || "").replace(/^C /, "");
+  const auto = ev.getTag("upc_title");
+  return auto ? actual !== auto : isProtectedEvent_(actual);
 }
 
 function coreKey_(key) {
@@ -564,7 +574,7 @@ function diffEvent_(calEv, nuevo) {
   const diffs = [];
   const calTitle = (calEv.getTitle() || "").replace(/^C /, "");
 
-  if (calTitle !== nuevo.title) {
+  if (calTitle !== nuevo.title && !isRenamed_(calEv)) {
     diffs.push("Títol: " + calTitle + " → " + nuevo.title);
   }
 
@@ -589,7 +599,10 @@ function applyUpdate_(calEv, nuevo, diffs) {
 
   calEv.setTime(toDateTime(nuevo.date, nuevo.startTime), toDateTime(nuevo.date, nuevo.endTime));
   calEv.setLocation(nuevo.location || "");
-  calEv.setTitle("C " + nuevo.title);
+  if (!isRenamed_(calEv)) {
+    calEv.setTitle("C " + nuevo.title);
+    calEv.setTag("upc_title", nuevo.title);
+  }
   calEv.setDescription(buildDescription_(nuevo.description, existingComments, diffs));
   calEv.setTag("upc_key", nuevo.key);
 }

@@ -97,6 +97,24 @@ Si tienes una entrega, deberes o quieres planificar una sesión de estudio:
 
 ---
 
+### 🏷️ Cambiar el nombre de una clase
+
+Puedes **poner el nombre que quieras** a una clase (por ejemplo, para indicar que ese día hay examen). No hace falta que empiece por ninguna palabra concreta.
+
+1. Ejecuta **una sincronización antes de renombrar nada**, para que el script memorice el título original de cada clase.
+2. Cambia el título del evento en Google Calendar.
+
+> ⚠️ Si ya habías renombrado una clase antes de instalar esta versión y su nombre no empieza por `Examen`, `Entrega`, etc., la primera sincronización lo sobrescribirá. Vuelve a ponerlo después.
+
+**Qué pasa con una clase renombrada:**
+- Tu nombre se conserva.
+- La hora y el aula se siguen actualizando, y los cambios quedan anotados en la descripción, sin la `C ` en el título.
+- No se borra aunque la UPC la quite del visor, así que si se cancela tendrás que borrarla tú.
+- `[BORRAR]` sigue funcionando igual.
+- Si vuelves a poner el título original exacto, el script vuelve a gestionarlo.
+
+---
+
 ### ❌ 3. Clases que no se hacen (canceladas por el profesor)
 
 Si una clase sigue apareciendo en el visor UPC pero el profesor la ha suspendido o no se imparte, tienes **dos opciones**:
@@ -157,6 +175,8 @@ El script elimina del calendario las clases que la UPC quita del visor (clases o
 - `Deures`
 - `Entrega`
 - `Pràctica` / `Practica`
+
+Tampoco borra las clases que hayas renombrado (ver *Cambiar el nombre de una clase*).
 
 Esto protege tanto los exámenes oficiales descargados automáticamente como cualquier evento que crees tú y empiece por estas palabras.
 
