@@ -752,7 +752,9 @@ function extractForms(html, pageUrl) {
 function getAttr(tag, name) {
   if (!tag) return null;
   const m = tag.match(new RegExp(name + "\\s*=\\s*(\"[^\"]*\"|'[^']*'|[^\\s>]+)", "i"));
-  return m ? m[1].replace(/^["']|["']$/g, "") : null;
+  // Los atributos HTML vienen escapados (&amp; en las URL de los formularios)
+  return m ? m[1].replace(/^["']|["']$/g, "")
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&") : null;
 }
 
 function findForm(forms, regex) {
