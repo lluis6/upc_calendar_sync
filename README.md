@@ -30,7 +30,7 @@ Se ejecuta de forma autónoma y gratuita en la nube mediante **Google Apps Scrip
 
 1. Ve a [Google Apps Script](https://script.google.com/).
 2. Clic en **Nuevo proyecto**.
-3. Pega el contenido de [`code.js`](./code.js) en el editor.
+3. Pega el contenido de [`code.gs`](./code.gs) en el editor.
 4. Ponle nombre (ej. `UPC-Calendar-Sync`).
 
 ### 2. Configurar las propiedades
@@ -194,7 +194,7 @@ Esto protege tanto los exámenes oficiales descargados automáticamente como cua
 
 ## 📂 Estructura del proyecto
 
-├── code.js        ← Código completo para Google Apps Script
+├── code.gs        ← Código completo para Google Apps Script
 ├── README.md      ← Este archivo
 └── LICENSE        ← Licencia MIT
 

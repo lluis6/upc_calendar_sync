@@ -98,6 +98,15 @@ function isMarkedForPermanentDeletion_(ev) {
       || /#(BORRAR|ELIMINAR|DELETE|SUPRIMIR)/i.test(title);
 }
 
+/** Clases anuladas por el usuario: el script no las modifica ni las borra */
+function isIgnored_(ev) {
+  const title = String(ev.getTitle() || "").replace(/^C\s+/, "").trim();
+  const desc  = String(ev.getDescription() || "");
+  return /^\[(NO|ANUL[·.]?LADA|CANCELADA)\]/i.test(title)
+      || /#(CANCELADA|IGNORAR)/i.test(title)
+      || /#(CANCELADA|IGNORAR)/i.test(desc);
+}
+
 // ════════════════════════════════════════════════════════════
 //  SESIÓN Y LOGIN
 // ════════════════════════════════════════════════════════════
@@ -482,6 +491,7 @@ function syncEventsToCalendar(events, calendarId, range) {
     if (!best) { sinPar.push(nuevo); return; }
 
     emparejados[best.getId()] = true;
+    if (isIgnored_(best)) { unchanged++; return; }
     const diffs = diffEvent_(best, nuevo);
     if (!diffs.length) {
       if (!best.getTag("upc_key")) best.setTag("upc_key", nuevo.key);
@@ -500,7 +510,7 @@ function syncEventsToCalendar(events, calendarId, range) {
     const core = coreKey_(nuevo.key);
     let best = null, bestScore = Infinity;
     preexistentesValidos.forEach(function(ce) {
-      if (emparejados[ce.getId()]) return;
+      if (emparejados[ce.getId()] || isIgnored_(ce)) return;
       if (coreKey_(calEventKey_(ce)) !== core) return;
       const score = Math.abs(ce.getStartTime().getTime() - toDateTime(nuevo.date, nuevo.startTime).getTime());
       if (score < bestScore) { bestScore = score; best = ce; }
@@ -533,7 +543,7 @@ function syncEventsToCalendar(events, calendarId, range) {
   preexistentesValidos.forEach(function(ev) {
     if (!emparejados[ev.getId()]) {
       const title = ev.getTitle();
-      if (isProtectedEvent_(title) || isRenamed_(ev)) {
+      if (isIgnored_(ev) || isProtectedEvent_(title) || isRenamed_(ev)) {
         Logger.log("  * Conservado (protegido): " + title + " · " + fmtDate(ev.getStartTime()));
         return;
       }
